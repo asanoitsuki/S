@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>ScoreShare</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="grad-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="grad-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="grad-pin" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+
+    <symbol id="i-bowling" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="46" rx="14" ry="16" fill="url(#grad-pin)"/>
+      <ellipse cx="32" cy="18" rx="7" ry="8" fill="url(#grad-pin)"/>
+      <rect x="25" y="22" width="14" height="8" fill="url(#grad-pin)"/>
+      <ellipse cx="28" cy="38" rx="2" ry="3" fill="#ef4444"/>
+      <ellipse cx="36" cy="42" rx="2" ry="3" fill="#ef4444"/>
+    </symbol>
+    <symbol id="i-darts" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="28" fill="none" stroke="#e2e8f0" stroke-width="2" opacity=".4"/>
+      <circle cx="32" cy="32" r="22" fill="none" stroke="#fbbf24" stroke-width="2"/>
+      <circle cx="32" cy="32" r="15" fill="none" stroke="#ef4444" stroke-width="2"/>
+      <circle cx="32" cy="32" r="8" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+      <circle cx="32" cy="32" r="3" fill="#ef4444"/>
+    </symbol>
+    <symbol id="i-karaoke" viewBox="0 0 64 64">
+      <rect x="24" y="6" width="16" height="32" rx="8" fill="url(#grad-violet)"/>
+      <rect x="26" y="10" width="12" height="3" rx="1.5" fill="rgba(255,255,255,.3)"/>
+      <rect x="26" y="16" width="12" height="3" rx="1.5" fill="rgba(255,255,255,.3)"/>
+      <rect x="26" y="22" width="12" height="3" rx="1.5" fill="rgba(255,255,255,.3)"/>
+      <path d="M16 32 Q16 48 32 48 Q48 48 48 32" stroke="#e2e8f0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <line x1="32" y1="48" x2="32" y2="58" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="24" y1="58" x2="40" y2="58" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 24 24">
+      <path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24">
+      <path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M17 4l3 3-3 3M17 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24">
+      <path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z" fill="url(#grad-gold)" stroke="#b45309" stroke-width=".8" stroke-linejoin="round"/>
+      <circle cx="3" cy="8" r="1.2" fill="#fde68a"/>
+      <circle cx="21" cy="8" r="1.2" fill="#fde68a"/>
+      <circle cx="12" cy="5" r="1.2" fill="#fde68a"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M5 7h14M10 4h4l1 3H9zM7 7l1 13h8l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24">
+      <path d="M7 3l3 7M17 3l-3 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <circle cx="12" cy="15" r="6" fill="url(#grad-gold)" stroke="#b45309" stroke-width=".6"/>
+      <circle cx="12" cy="15" r="2.5" fill="rgba(255,255,255,.4)"/>
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24">
+      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 7v5l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M3 19c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".7"/>
+      <path d="M16 14c2.5 0 5 1.8 5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+    </symbol>
+    <symbol id="i-chevron-r" viewBox="0 0 24 24">
+      <path d="M10 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24">
+      <path d="M7 4h10v5a5 5 0 0 1-10 0V4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M9 14h6l-.5 4h-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <line x1="7" y1="20" x2="17" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <!-- ===== ホーム画面 ===== -->
+  <section id="screen-sport-select" class="screen active">
+    <div class="hero-sm">
+      <div class="logo-orb logo-sm"><svg class="i-20"><use href="#i-sparkle"/></svg></div>
+      <div>
+        <h1 class="title-neon title-sm">ScoreShare</h1>
+        <p class="subtitle-sm">スポーツで遊ぼう</p>
+      </div>
+    </div>
+
+    <div class="card card-sport">
+      <div class="card-eyebrow">新しいゲームを始める</div>
+      <div class="sport-list">
+        <button class="sport-item" data-sport="bowling">
+          <span class="sport-icon-sm"><svg viewBox="0 0 64 64"><use href="#i-bowling"/></svg></span>
+          <span class="sport-item-name">ボウリング</span>
+          <svg class="i-18 chevron-icon"><use href="#i-chevron-r"/></svg>
+        </button>
+        <button class="sport-item" data-sport="darts">
+          <span class="sport-icon-sm"><svg viewBox="0 0 64 64"><use href="#i-darts"/></svg></span>
+          <span class="sport-item-name">ダーツ</span>
+          <svg class="i-18 chevron-icon"><use href="#i-chevron-r"/></svg>
+        </button>
+        <button class="sport-item" data-sport="karaoke">
+          <span class="sport-icon-sm"><svg viewBox="0 0 64 64"><use href="#i-karaoke"/></svg></span>
+          <span class="sport-item-name">カラオケ</span>
+          <svg class="i-18 chevron-icon"><use href="#i-chevron-r"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="members">
+        <svg class="i-16"><use href="#i-users"/></svg>プレイヤー
+      </button>
+      <button class="tab-btn" data-tab="history">
+        <svg class="i-16"><use href="#i-clock"/></svg>履歴
+      </button>
+    </div>
+
+    <div class="tab-content-wrap">
+      <div class="tab-pane active" id="tab-members">
+        <div class="add-row">
+          <input type="text" id="new-member" placeholder="名前を入力" maxlength="12" />
+          <button class="btn btn-primary btn-square" id="add-member">
+            <svg class="i-20"><use href="#i-plus"/></svg>
+          </button>
+        </div>
+        <ul id="members-list" class="members-list"></ul>
+      </div>
+      <div class="tab-pane" id="tab-history">
+        <div id="history-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 試合画面 ===== -->
+  <section id="screen-match" class="screen">
+    <header class="top-bar">
+      <button class="icon-btn" id="back-to-sport"><svg class="i-20"><use href="#i-back"/></svg></button>
+      <h2 class="top-title" id="match-sport-title">試合</h2>
+      <div class="top-bar-right">
+        <button class="icon-btn" id="open-member-panel"><svg class="i-18"><use href="#i-users"/></svg></button>
+        <button class="icon-btn" id="shuffle-teams"><svg class="i-18"><use href="#i-shuffle"/></svg></button>
+      </div>
+    </header>
+
+    <div class="teams">
+      <div class="team team-a">
+        <div class="team-accent"></div>
+        <div class="team-header">
+          <span class="team-label">チーム A</span>
+          <span class="team-avg">平均 <b id="avg-a">—</b></span>
+        </div>
+        <div class="player-inputs" id="team-a-inputs"></div>
+      </div>
+      <div class="vs"><span>VS</span></div>
+      <div class="team team-b">
+        <div class="team-accent"></div>
+        <div class="team-header">
+          <span class="team-label">チーム B</span>
+          <span class="team-avg">平均 <b id="avg-b">—</b></span>
+        </div>
+        <div class="player-inputs" id="team-b-inputs"></div>
+      </div>
+    </div>
+
+    <div class="multiplier-row">
+      <label>スコア差1点 =</label>
+      <div class="multiplier-input">
+        <input type="number" inputmode="numeric" id="multiplier" value="10" min="1" />
+        <span>pt</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="finish-match">
+        <svg class="i-18"><use href="#i-sparkle"/></svg><span>試合を終了</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== 試合結果モーダル ===== -->
+  <section id="screen-result" class="screen modal-screen">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="medal-orb"><svg viewBox="0 0 24 24"><use href="#i-medal"/></svg></div>
+        <h2 id="result-winner">試合終了</h2>
+        <p id="result-summary" class="result-summary"></p>
+      </div>
+      <div class="result-section">
+        <div class="section-head">今回の獲得ポイント</div>
+        <ul id="result-gains" class="gain-list"></ul>
+      </div>
+      <div class="result-section">
+        <div class="section-head">現在の合計ポイント</div>
+        <ul id="result-totals" class="total-list"></ul>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="next-match"><span>次の試合へ</span></button>
+        <button class="btn btn-end-game" id="end-game">
+          <svg class="i-18"><use href="#i-trophy"/></svg><span>ゲームを終わる</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== メンバー編集パネル（ボトムシート） ===== -->
+<div id="member-panel" class="member-panel" aria-hidden="true">
+  <div class="member-panel-backdrop" id="panel-backdrop"></div>
+  <div class="member-panel-sheet">
+    <div class="panel-handle"></div>
+    <div class="panel-header">
+      <h3 class="panel-title">メンバー編集</h3>
+      <button class="icon-btn" id="close-member-panel"><svg class="i-20"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="add-row">
+      <input type="text" id="panel-new-member" placeholder="名前を入力" maxlength="12" />
+      <button class="btn btn-primary btn-square" id="panel-add-member">
+        <svg class="i-20"><use href="#i-plus"/></svg>
+      </button>
+    </div>
+    <ul id="panel-members-list" class="members-list"></ul>
+    <button class="btn btn-primary panel-apply-btn" id="panel-apply">完了・チームを再生成</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
